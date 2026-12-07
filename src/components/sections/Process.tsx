@@ -1,24 +1,91 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PROCESS } from '../../constants/data'
 import SectionHeading from '../ui/SectionHeading'
 import Dot from '../ui/Dot'
 import { cn } from '../../lib/cn'
 
+/** Separación entre capas en la axonometría (unidades del SVG): compactas al inicio, abiertas al final. */
+const GAP_MIN = 84
+const GAP_MAX = 130
+const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
+
 /**
  * Proceso en 4 pasos = 4 capas de una axonometría explotada (docs/estructura-visual.md §5 S3).
- * Base actual: acordeón de un solo paso abierto + diagrama de capas que resalta el activo.
- * PENDIENTE: scroll fijo con separación de capas sincronizada y el antes/durante/después del paso 04.
+ * - Escritorio: al bajar con el scroll, el paso activo sube de la capa 01 a la 04 y las capas se separan.
+ *   Clic en un paso lleva el scroll hasta su tramo.
+ * - Celular: acordeón, un paso abierto a la vez; sin scroll fijo.
+ * - `prefers-reduced-motion`: las capas aparecen ya separadas y sólo cambia el resaltado.
  */
 export default function Process() {
-  const [active, setActive] = useState(0)
   const steps = PROCESS.steps
+  const n = steps.length
+  const gridRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const [progress, setProgress] = useState(0)
+  const [desktop, setDesktop] = useState(false)
+  const [reduced, setReduced] = useState(false)
+
+  useEffect(() => {
+    const mqDesktop = window.matchMedia('(min-width: 1024px)')
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => {
+      setDesktop(mqDesktop.matches)
+      setReduced(mqReduced.matches)
+    }
+    sync()
+    mqDesktop.addEventListener('change', sync)
+    mqReduced.addEventListener('change', sync)
+    return () => {
+      mqDesktop.removeEventListener('change', sync)
+      mqReduced.removeEventListener('change', sync)
+    }
+  }, [])
+
+  // Escritorio: el avance de la sección dentro de la pantalla decide el paso activo.
+  useEffect(() => {
+    if (!desktop) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const el = gridRef.current
+      if (!el) return
+      const top = el.getBoundingClientRect().top
+      const p = clamp((window.innerHeight * 0.7 - top) / el.offsetHeight, 0, 1)
+      setProgress(p)
+      setActive(Math.min(n - 1, Math.floor(p * n)))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [desktop, n])
+
+  const goToStep = (i: number) => {
+    if (!desktop) {
+      setActive(i)
+      return
+    }
+    const el = gridRef.current
+    if (!el) return
+    // Centro del tramo del paso i, en el mismo marco que usa el scroll.
+    const wantedTop = window.innerHeight * 0.7 - ((i + 0.5) / n) * el.offsetHeight
+    const currentTop = el.getBoundingClientRect().top
+    window.scrollBy({ top: currentTop - wantedTop, behavior: reduced ? 'auto' : 'smooth' })
+  }
 
   return (
     <section id="proceso" className="section bg-paper-2">
       <div className="section-container">
         <SectionHeading strong={PROCESS.title} />
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-2">
+        <div ref={gridRef} className="mt-12 grid gap-12 lg:grid-cols-2">
           <ol className="border-t border-ink/15">
             {steps.map((step, i) => {
               const open = i === active
@@ -29,7 +96,7 @@ export default function Process() {
                       type="button"
                       aria-expanded={open}
                       aria-controls={`paso-${step.number}`}
-                      onClick={() => setActive(i)}
+                      onClick={() => goToStep(i)}
                       className="flex w-full items-center gap-4 py-5 text-left"
                     >
                       <span
@@ -76,34 +143,46 @@ export default function Process() {
             })}
           </ol>
 
-          <LayerDiagram labels={steps.map((s) => s.layer)} active={active} />
+          <LayerDiagram
+            labels={steps.map((s) => s.layer)}
+            active={active}
+            gap={reduced ? GAP_MAX : GAP_MIN + (GAP_MAX - GAP_MIN) * progress}
+          />
         </div>
       </div>
     </section>
   )
 }
 
-/** Diagrama provisorio de capas apiladas; se reemplaza por los SVG de la axonometría real. */
-function LayerDiagram({ labels, active }: { labels: string[]; active: number }) {
-  // De arriba (capa 4) hacia abajo (capa 1)
-  const order = labels.map((label, i) => ({ label, i })).reverse()
+/**
+ * Diagrama provisorio de capas apiladas; se reemplaza por los SVG de la axonometría real.
+ * La capa 04 queda arriba, alineada con el inicio de la lista; las demás bajan separándose según `gap`.
+ * Las capas hasta la activa se encienden (opacidad plena); la activa lleva el punto naranja.
+ */
+function LayerDiagram({ labels, active, gap }: { labels: string[]; active: number; gap: number }) {
+  const count = labels.length
+  const connectorMin = 84 + 4 // por debajo de esto, las capas se tocan y no hay línea punteada
+
   return (
     <div className="hidden lg:block">
       <svg
-        viewBox="0 0 400 420"
+        viewBox="0 0 400 480"
         className="sticky top-32 w-full"
         role="img"
         aria-label="Capas del proceso"
       >
-        {order.map(({ label, i }, row) => {
-          const y = 40 + row * 95
-          const on = i === active
+        {labels.map((label, k) => {
+          // k = 0 es la capa 01 (abajo); la capa 04 queda arriba y el resto baja `gap` por nivel.
+          const y = 20 + (count - 1 - k) * gap
+          const on = k === active
+          const revealed = k <= active
+          const connectorTop = y - gap + 60
           return (
-            <g key={label} className="transition-opacity duration-slow" opacity={on ? 1 : 0.3}>
-              {row > 0 && (
+            <g key={label} className="transition-opacity duration-slow" opacity={revealed ? 1 : 0.3}>
+              {k < count - 1 && gap > connectorMin && (
                 <line
                   x1="150"
-                  y1={y - 55}
+                  y1={connectorTop}
                   x2="150"
                   y2={y - 20}
                   className="stroke-ink"
@@ -116,7 +195,7 @@ function LayerDiagram({ labels, active }: { labels: string[]; active: number }) 
               />
               {on && <circle cx="230" cy={y + 20} r="6" className="fill-dot" />}
               <text x="290" y={y + 24} className="fill-ink font-mono text-[11px] uppercase">
-                {String(i + 1).padStart(2, '0')} {label}
+                {String(k + 1).padStart(2, '0')} {label}
               </text>
             </g>
           )
