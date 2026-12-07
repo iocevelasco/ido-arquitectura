@@ -377,31 +377,249 @@ export const PROJECTS = {
       images: [
         {
           base: 'images/proyectos/diasa/obra-01',
-          alt: 'Armado de acero de una columna nueva dentro de la excavación de la fundación',
-          width: 1200,
-          height: 1600,
+          alt: 'Showroom con muros azul marino, exhibidores blancos y estaciones de trabajo al fondo',
+          width: 1600,
+          height: 1067,
         },
         {
           base: 'images/proyectos/diasa/obra-02',
-          alt: 'Obreros con casco colocan una viga de acero en una abertura de la losa',
-          width: 900,
-          height: 1600,
+          alt: 'Vista amplia del showroom con pantallas, exhibidores iluminados y lámparas sobre riel',
+          width: 1600,
+          height: 1149,
         },
         {
           base: 'images/proyectos/diasa/obra-03',
-          alt: 'Electricistas instalan el tablero eléctrico en un muro de bloques de arcilla',
-          width: 1200,
-          height: 1600,
+          alt: 'Sala de reuniones con mesa de madera, sillas amarillas y paneles acústicos tapizados',
+          width: 1600,
+          height: 1067,
         },
         {
           base: 'images/proyectos/diasa/obra-04',
-          alt: 'Equipo de IDO Arquitectura junto al personal de la obra, entre muros en demolición y andamios',
+          alt: 'Área de trabajo abierta con puestos de oficina, ductos a la vista y muros de color',
           width: 1600,
-          height: 1200,
+          height: 1067,
+        },
+        {
+          base: 'images/proyectos/diasa/obra-05',
+          alt: 'Sala de espera con paneles colgantes de acrílico en azul, amarillo y blanco, y sillas Barcelona',
+          width: 1034,
+          height: 1600,
+        },
+        {
+          base: 'images/proyectos/diasa/obra-06',
+          alt: 'Terraza Oasis con mesas amarillas, bancas con vegetación y vista a la ciudad',
+          width: 1600,
+          height: 1067,
+        },
+        {
+          base: 'images/proyectos/diasa/obra-07',
+          alt: 'Puestos de trabajo con mural geométrico azul, amarillo y blanco al fondo',
+          width: 1600,
+          height: 1067,
+        },
+        {
+          base: 'images/proyectos/diasa/obra-08',
+          alt: 'Aula de capacitación con cielo raso de paneles de colores y pared amarilla',
+          width: 1600,
+          height: 1067,
+        },
+      ],
+    },
+    {
+      id: 'zubr',
+      title: 'Una oficina corporativa de ingeniería',
+      client: 'Representaciones ZUBR',
+      work: 'Oficina corporativa',
+      // PENDIENTE del cliente: fecha de obra y año.
+      period: 'Por confirmar',
+      year: '—',
+      location: 'Caracas',
+      architects: ARCHITECTS,
+      summary:
+        'Una oficina que se resume en elegancia, practicidad y comodidad, con un espíritu alegre que contagia a quien la habita.',
+      body: [
+        '“En Representaciones ZUBR ca, hemos construido una NUEVA oficina corporativa de Ingeniería que se resume en Elegancia, Practicidad, con un alto grado de Comodidad y con un espíritu Alegre que embriaga a todos los trabajadores y visitantes.” — Gerencia, Representaciones ZUBR',
+      ],
+      images: [
+        {
+          base: 'images/proyectos/zubr/obra-01',
+          alt: 'Área de trabajo abierta con estaciones blancas, muro amarillo con paneles colgantes y ventanales con vista a la montaña',
+          width: 1600,
+          height: 1066,
+        },
+        {
+          base: 'images/proyectos/zubr/obra-02',
+          alt: 'Recepción curva de madera con paneles colgantes verdes, blancos y negros, y una puerta amarilla al costado',
+          width: 1600,
+          height: 1066,
+        },
+        {
+          base: 'images/proyectos/zubr/obra-03',
+          alt: 'Estaciones de trabajo blancas con mamparas de vidrio y sillas negras, con la recepción curva al fondo',
+          width: 1280,
+          height: 1600,
+        },
+        {
+          base: 'images/proyectos/zubr/obra-04',
+          alt: 'Recepción curva de madera con paneles colgantes verdes y blancos, frente a un muro amarillo',
+          width: 1600,
+          height: 1066,
+        },
+        {
+          base: 'images/proyectos/zubr/obra-05',
+          alt: 'Planta en primer plano, con la recepción curva y los paneles colgantes de fondo',
+          width: 1067,
+          height: 1600,
+        },
+        {
+          base: 'images/proyectos/zubr/obra-06',
+          alt: 'Oficina abierta con escritorios blancos, sillas ergonómicas, ventanales y una pared amarilla con texto',
+          width: 1600,
+          height: 1066,
+        },
+        {
+          base: 'images/proyectos/zubr/obra-07',
+          alt: 'Dos sillones de cuero naranja y tela gris frente a un muro de molduras claras, con luz cálida',
+          width: 910,
+          height: 1600,
         },
       ],
     },
   ] satisfies Project[],
+}
+
+// ── Gran escala: video de fotos entre Proyectos y Reseñas ───────────────────
+// Fotos de obra en curso: el carrusel avanza solo, como un video corto.
+/** Trabajo remoto e internacional: planos y asesoría sin visita obligatoria al sitio. */
+export const REMOTE = {
+  titleStrong: 'Trabajamos',
+  titleLight: 'más allá de la frontera',
+  label: 'Asesoría remota e internacional',
+  intro:
+    'Un proyecto no tiene que estar en Caracas para trabajar con IDO. Desarrollamos planos y damos asesoría a clientes de otros países, con la misma metodología y el mismo rigor de siempre.',
+  highlights: ['Proyectos fuera del país', 'Planos a distancia', 'Revisiones por videollamada'],
+  services: [
+    {
+      title: 'Planos a distancia',
+      text: 'Anteproyecto, arquitectura y planos de ejecución, con entregas digitales y revisiones por videollamada.',
+    },
+    {
+      title: 'Agregar un plano',
+      text: 'Un nivel nuevo, una ampliación o un cambio en un proyecto existente, sin necesidad de visitar el sitio.',
+    },
+    {
+      title: 'Revisión y asesoría',
+      text: 'Una segunda mirada a planos ajenos, coordinación técnica y criterios de diseño para decidir con información.',
+    },
+    {
+      title: 'Visitas puntuales',
+      text: 'Cuando la obra lo exige, programamos visitas de supervisión y acompañamos el resto del proceso a distancia.',
+    },
+  ],
+  /** Documento de Sky Panamá, un proyecto hecho sólo en planos desde Caracas (una imagen por página). */
+  plans: {
+    document: {
+      title: 'Sky Panamá, proyectado a distancia',
+      base: 'images/remoto/sky/pagina',
+      count: 24,
+    },
+  },
+  closing:
+    'Si tu proyecto está en otra ciudad o en otro país, escríbenos: lo resolvemos con la misma metodología.',
+}
+
+export const LARGE_SCALE = {
+  titleStrong: 'Construimos',
+  titleLight: 'a gran escala',
+  intro:
+    'No sólo remodelamos. Coordinamos obras desde cero con equipos de gran escala —bombas de concreto, grúas y maquinaria pesada— y manejamos su logística en sitio.',
+  label: 'Obras a gran escala',
+  highlights: ['Obra desde cero', 'Equipos de gran escala', 'Logística en sitio'],
+  video: {
+    src: 'video/gran-escala.mp4',
+    poster: 'video/gran-escala-poster.webp',
+    label:
+      'Video: una bomba de concreto levanta la mezcla sobre una losa metálica mientras la cuadrilla guía la manguera',
+  },
+  images: [
+    {
+      base: 'images/gran-escala/bomba-01',
+      alt: 'Camión con bomba de concreto de brazo extendido junto a una obra de dos niveles con estructura metálica en la azotea',
+      width: 1600,
+      height: 1200,
+    },
+    {
+      base: 'images/gran-escala/bomba-02',
+      alt: 'Brazo de la bomba de concreto suspendido sobre la losa mientras la cuadrilla con casco recibe la mezcla',
+      width: 1200,
+      height: 1600,
+    },
+    {
+      base: 'images/gran-escala/bomba-03',
+      alt: 'Brazo articulado de la bomba de concreto sobre la losa metálica de la obra, con obreros con casco',
+      width: 1200,
+      height: 1600,
+    },
+  ] satisfies ProjectImage[],
+}
+
+// ── Reseñas de Google (entre Gran escala y Prensa) ──────────────────────────
+// Texto copiado de las reseñas públicas. Nombres acortados: nombre + inicial.
+export interface Review {
+  id: string
+  author: string
+  context: string
+  text: string
+  photo: { src: string; alt: string }
+}
+
+export const REVIEWS = {
+  titleStrong: 'Lo que dicen',
+  titleLight: 'nuestros clientes',
+  rating: '5.0',
+  ratingCount: 20,
+  items: [
+    {
+      id: 'ven-juridica',
+      author: 'Ven Jurídica',
+      context: 'Remodelación de oficinas',
+      text: 'Trabajé con IDO Arquitectura desde noviembre del 2022 con la intención de remodelar los espacios de la firma legal Ven Jurídica, el trabajo fue bueno, fresco y actual. Los acabados fueron de primera calidad y todo el equipo se encuentra muy contento con la reestructuración de los espacios.',
+      photo: {
+        src: 'images/resenas/ven-juridica.webp',
+        alt: 'Sala de juntas con mesa de vidrio, sillas blancas y panel de madera en la pared',
+      },
+    },
+    {
+      id: 'veronica',
+      author: 'Verónica G.',
+      context: 'Remodelación de cocina',
+      text: 'La empresa de arquitectura IDO hace un impecable trabajo. El año pasado mi esposo y yo acudimos a ellos para planear y ejecutar un proyecto en nuestra casa, la remodelación de la cocina.',
+      photo: {
+        src: 'images/resenas/veronica-cocina.webp',
+        alt: 'Cocina con muebles lacados claros, encimera de granito oscuro y estufa de gas empotrada',
+      },
+    },
+    {
+      id: 'zubr',
+      author: 'Florencio M.',
+      context: 'Gerencia · Representaciones ZUBR',
+      text: 'En Representaciones ZUBR ca, hemos construido una NUEVA oficina corporativa de Ingeniería que se resume en Elegancia, Practicidad, con un alto grado de Comodidad y con un espíritu Alegre que embriaga a todos los trabajadores y visitantes.',
+      photo: {
+        src: 'images/resenas/zubr-oficina.webp',
+        alt: 'Oficina corporativa con paneles amarillos, estaciones de trabajo blancas y sillas negras',
+      },
+    },
+    {
+      id: 'oxana',
+      author: 'Oxana D.',
+      context: 'Construcción de vivienda',
+      text: 'Excelente grupo de profesionales, 10000% recomendado… Gracias por acompañar a construir sueños.',
+      photo: {
+        src: 'images/resenas/oxana-casa.webp',
+        alt: 'Fachada de piedra de una casa en construcción, con andamios y ventanas enrejadas',
+      },
+    },
+  ] satisfies Review[],
 }
 
 // ── Prensa ──────────────────────────────────────────────────────────────────
