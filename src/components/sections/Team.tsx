@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { TEAM, instagramUrl } from '../../constants/data'
-import { asset } from '../../constants/base'
+import ResponsiveImage from '../ui/ResponsiveImage'
 import SectionHeading from '../ui/SectionHeading'
 
 export default function Team() {
@@ -21,13 +21,13 @@ export default function Team() {
           {TEAM.members.map((m) => (
             <li key={m.id} className="group">
               {/* B/N por defecto, color al pasar o enfocar (§5 S2) */}
-              <img
-                src={asset(m.photo)}
+              <ResponsiveImage
+                base={m.photo}
                 alt={`Retrato de ${m.name}`}
                 width={356}
                 height={356}
-                loading="lazy"
-                className="aspect-square w-56 rounded-full border border-ink object-cover grayscale transition duration-slow ease-out group-hover:grayscale-0 group-focus-within:grayscale-0"
+                className="aspect-square w-56 rounded-full border border-ink"
+                imgClassName="object-cover grayscale transition duration-slow ease-out group-hover:grayscale-0 group-focus-within:grayscale-0"
               />
               <h3 className="mt-6 font-display text-xl font-extrabold uppercase">{m.name}</h3>
               <p className="meta mt-1">{m.degree}</p>

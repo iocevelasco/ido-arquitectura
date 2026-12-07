@@ -6,7 +6,9 @@ import Process from './components/sections/Process'
 import Reel from './components/sections/Reel'
 import Typologies from './components/sections/Typologies'
 import Projects from './components/sections/Projects'
-import Press from './components/sections/Press'
+import Remote from './components/sections/Remote'
+import LargeScale from './components/sections/LargeScale'
+import Reviews from './components/sections/Reviews'
 import Contact from './components/sections/Contact'
 
 // Orden de la página = docs/estructura-visual.md §5. Los `id` de cada sección son los anclas de NAV.
@@ -27,7 +29,9 @@ export default function App() {
         <Reel />
         <Typologies />
         <Projects />
-        <Press />
+        <Remote />
+        <LargeScale />
+        <Reviews />
         <Contact />
       </main>
       <Footer />

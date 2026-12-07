@@ -8,7 +8,7 @@ import {
 } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { type ProjectImage } from '../../constants/data'
-import { asset } from '../../constants/base'
+import ResponsiveImage from './ResponsiveImage'
 import { cn } from '../../lib/cn'
 
 const SLIDE_MS = 5000
@@ -147,17 +147,16 @@ export default function ProjectCarousel({ images, label }: ProjectCarouselProps)
               )}
             >
               {mounted.has(i) && (
-                <img
-                  src={asset(`${img.base}.webp`)}
-                  srcSet={`${asset(`${img.base}-800.webp`)} 800w, ${asset(`${img.base}.webp`)} 1600w`}
-                  sizes="(min-width: 1024px) 60vw, 100vw"
+                <ResponsiveImage
+                  base={img.base}
+                  alt={img.alt}
                   width={img.width}
                   height={img.height}
-                  alt={img.alt}
-                  loading="lazy"
-                  decoding="async"
+                  responsive
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  fill
                   // Las fotos verticales se muestran enteras sobre la grilla; las horizontales llenan el marco.
-                  className={cn('h-full w-full', portrait ? 'object-contain' : 'object-cover')}
+                  imgClassName={portrait ? 'object-contain' : 'object-cover'}
                 />
               )}
             </figure>
