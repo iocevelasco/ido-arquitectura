@@ -24,6 +24,10 @@ Stack: Vite + React + TypeScript + Tailwind. Ver `CLAUDE.md` para la organizaci�
 
 - `index.html`: title, description, canonical, Open Graph/Twitter, preload del logo del hero, JSON-LD
   (`ProfessionalService` + `WebSite`) y `<noscript>` con el contenido básico.
+- **Prerender**: `npm run build` también corre `vite build --ssr src/entry-server.tsx` y
+  `scripts/prerender.mjs`, que mete el HTML de `<App/>` en `dist/index.html` (y quita el `<noscript>`).
+  Bots y asistentes de IA leen el contenido sin ejecutar JS; el cliente hidrata (`hydrateRoot` en `main.tsx`).
+  Por eso los componentes no pueden leer `window`/`document` durante el render: sólo en `useEffect`.
 - `seo/`: plantillas de `robots.txt`, `sitemap.xml` y `llms.txt`. El plugin `seoPlugin` de `vite.config.ts`
   reemplaza `%SITE_URL%` (y `%LASTMOD%` = fecha del build) y las publica en la raíz de `dist/`.
 - URL canónica: `https://iocevelasco.github.io/ido-arquitectura` por defecto; con dominio propio,

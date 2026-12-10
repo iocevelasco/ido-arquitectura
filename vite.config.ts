@@ -16,8 +16,12 @@ function seoPlugin(siteUrl: string): Plugin {
   const fill = (text: string) =>
     text.split('%SITE_URL%').join(siteUrl).split('%LASTMOD%').join(lastmod)
   const files = () => readdirSync(dir).filter((f) => !f.startsWith('.'))
+  let ssr = false
   return {
     name: 'ido-seo',
+    configResolved(config) {
+      ssr = Boolean(config.build.ssr)
+    },
     transformIndexHtml: { order: 'pre', handler: fill },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -28,6 +32,7 @@ function seoPlugin(siteUrl: string): Plugin {
       })
     },
     generateBundle() {
+      if (ssr) return // el bundle SSR del prerender no publica archivos
       for (const name of files()) {
         this.emitFile({ type: 'asset', fileName: name, source: fill(readFileSync(resolve(dir, name), 'utf8')) })
       }

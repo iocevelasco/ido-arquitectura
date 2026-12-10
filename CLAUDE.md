@@ -12,7 +12,8 @@ Estructura tomada de `iocevelasco/topoconcret`.
   muestra un aviso y ofrece Instagram. Los chips de Tipologías marcan su opción en el formulario (`src/lib/typology.ts`).
 - Deploy: GitHub Pages desde `main` (`.github/workflows/deploy.yml`) → https://iocevelasco.github.io/ido-arquitectura/.
   Base `/ido-arquitectura/` por defecto; `VITE_BASE=/` para dominio propio (Coolify).
-  `npm run build` = `tsc && vite build`: **un error de tipos rompe el build, el CI y el deploy**.
+  `npm run build` = `tsc && vite build` + prerender de la home (`src/entry-server.tsx`, `scripts/prerender.mjs`):
+  **un error de tipos rompe el build, el CI y el deploy**.
   `ci.yml` compila cada PR.
 - Gestor de paquetes: npm.
 
@@ -47,6 +48,9 @@ npx tsc --noEmit  # sólo tipos
 - `src/index.css` — clases de sistema: `.section`, `.section-container`, `.meta`, `.chamfer`, `.blueprint-grid`.
 
 ## Reglas
+
+- **Nada de `window`/`document`/`matchMedia` durante el render** (sólo en `useEffect`): la home se prerenderiza
+  con `renderToString` y se hidrata; leerlos en el render rompe el build o la hidratación.
 
 - Tokens del tema, nunca `bg-[#hex]`. Marca: azul marino `ink`, naranja `dot`, amarillo `sun`, hueso `paper`.
 - **El naranja `dot` nunca va como color de texto sobre fondo claro** (contraste 1,9:1). Sólo formas,
