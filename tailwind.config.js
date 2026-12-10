@@ -33,6 +33,11 @@ export default {
         'in-out': 'cubic-bezier(.65,0,.35,1)',
       },
       transitionDuration: { fast: '150ms', base: '250ms', slow: '400ms', scene: '850ms' },
+      // Cinta continua (carrusel de borde a borde): la pista va duplicada, así -50 % cierra el ciclo sin salto.
+      keyframes: {
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+      },
+      animation: { marquee: 'marquee 280s linear infinite' }, // la pista mide el doble: misma velocidad
     },
   },
   plugins: [],

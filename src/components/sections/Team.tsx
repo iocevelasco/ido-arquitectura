@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { TEAM, instagramUrl } from '../../constants/data'
 import ResponsiveImage from '../ui/ResponsiveImage'
 import SectionHeading from '../ui/SectionHeading'
+import { cn } from '../../lib/cn'
 
 export default function Team() {
   return (
@@ -14,12 +15,19 @@ export default function Team() {
             lightFirst
             subtitle={TEAM.subtitle}
           />
-          <p className="max-w-sm text-ink/70">{TEAM.intro}</p>
+          <p className="max-w-sm text-center text-ink/70 sm:text-left">{TEAM.intro}</p>
         </div>
 
         <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {TEAM.members.map((m) => (
-            <li key={m.id} className="group">
+            // Celular: tarjetas centradas y `mobileFirst` arriba. Desde sm vuelve el orden y la alineación a la izquierda.
+            <li
+              key={m.id}
+              className={cn(
+                'group flex flex-col items-center text-center sm:items-start sm:text-left',
+                m.id === TEAM.mobileFirst && 'order-first sm:order-none'
+              )}
+            >
               {/* B/N por defecto, color al pasar o enfocar (§5 S2) */}
               <ResponsiveImage
                 base={m.photo}

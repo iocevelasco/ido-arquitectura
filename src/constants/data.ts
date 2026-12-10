@@ -58,6 +58,8 @@ export const TEAM = {
   subtitle: 'Nosotros somos:',
   intro:
     'Somos tres arquitectos formados —y docentes— en la Facultad de Arquitectura y Urbanismo de la UCV.',
+  /** En celular este miembro va primero (en escritorio se respeta el orden de `members`). */
+  mobileFirst: 'jose-mario-wong',
   members: [
     {
       id: 'adriana-russian',
