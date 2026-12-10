@@ -6,7 +6,11 @@ import { cn } from '../../lib/cn'
 
 /** Separación entre capas en la axonometría (unidades del SVG): compactas al inicio, abiertas al final. */
 const GAP_MIN = 84
-const GAP_MAX = 130
+const GAP_MAX = 110
+/** Escritorio: la lista y el diagrama quedan fijos a esta altura (top-28 = 112 px) mientras se recorren los pasos. */
+const PIN_TOP = 112
+/** Parte de la pantalla que ocupa lo fijo; el resto del alto de la sección es el recorrido del scroll. */
+const PIN_SPAN = 0.8
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
 /**
@@ -49,8 +53,10 @@ export default function Process() {
       frame = 0
       const el = gridRef.current
       if (!el) return
+      // p = 0 cuando la sección se fija arriba; p = 1 al terminar su recorrido.
       const top = el.getBoundingClientRect().top
-      const p = clamp((window.innerHeight * 0.7 - top) / el.offsetHeight, 0, 1)
+      const travel = el.offsetHeight - window.innerHeight * PIN_SPAN
+      const p = clamp((PIN_TOP - top) / travel, 0, 1)
       setProgress(p)
       setActive(Math.min(n - 1, Math.floor(p * n)))
     }
@@ -75,7 +81,8 @@ export default function Process() {
     const el = gridRef.current
     if (!el) return
     // Centro del tramo del paso i, en el mismo marco que usa el scroll.
-    const wantedTop = window.innerHeight * 0.7 - ((i + 0.5) / n) * el.offsetHeight
+    const travel = el.offsetHeight - window.innerHeight * PIN_SPAN
+    const wantedTop = PIN_TOP - ((i + 0.5) / n) * travel
     const currentTop = el.getBoundingClientRect().top
     window.scrollBy({ top: currentTop - wantedTop, behavior: reduced ? 'auto' : 'smooth' })
   }
@@ -85,8 +92,9 @@ export default function Process() {
       <div className="section-container">
         <SectionHeading strong={PROCESS.title} />
 
-        <div ref={gridRef} className="mt-12 grid gap-12 lg:grid-cols-2">
-          <ol className="border-t border-ink/15">
+        {/* En escritorio la grilla es alta (recorrido del scroll) y sus dos columnas quedan fijas. */}
+        <div ref={gridRef} className="mt-12 grid gap-12 lg:min-h-[260vh] lg:grid-cols-2 lg:items-start">
+          <ol className="border-t border-ink/15 lg:sticky lg:top-28">
             {steps.map((step, i) => {
               const open = i === active
               return (
@@ -162,12 +170,15 @@ export default function Process() {
 function LayerDiagram({ labels, active, gap }: { labels: string[]; active: number; gap: number }) {
   const count = labels.length
   const connectorMin = 84 + 4 // por debajo de esto, las capas se tocan y no hay línea punteada
+  // Alto justo para las capas abiertas: arriba 20, abajo el rombo (60) y un margen.
+  const viewHeight = 20 + (count - 1) * GAP_MAX + 64
 
   return (
-    <div className="hidden lg:block">
+    <div className="hidden lg:sticky lg:top-28 lg:block">
       <svg
-        viewBox="0 0 400 480"
-        className="sticky top-32 w-full"
+        viewBox={`0 0 400 ${viewHeight}`}
+        // Cabe entero en la pantalla: así se ven las 4 capas y la 01 (abajo) desde el inicio.
+        className="mx-auto block max-h-[calc(100vh-9rem)] w-full max-w-md"
         role="img"
         aria-label="Capas del proceso"
       >
