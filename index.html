@@ -2,21 +2,56 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/webp" href="%BASE_URL%images/brand/logo-ido.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#032540" />
-    <title>IDO Arquitectura | Arquitectura e interiorismo en Caracas</title>
+    <!-- SEO: %SITE_URL% lo reemplaza vite.config.ts (seoPlugin). Datos duplicados de src/constants/data.ts:
+         ver README → "SEO". -->
+    <title>Arquitectura e Interiorismo en Caracas | IDO Arquitectura</title>
     <meta
       name="description"
-      content="Ideas con denominación de origen. Estudio de arquitectura e interiorismo en Caracas: viviendas, oficinas, retail, restaurantes y más."
+      content="Estudio de arquitectura e interiorismo en Caracas: viviendas, oficinas, comercios y obras desde cero. También planos a distancia. Cuéntanos tu proyecto."
     />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta name="theme-color" content="#032540" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="IDO Arquitectura" />
     <meta property="og:locale" content="es_VE" />
-    <meta property="og:title" content="IDO Arquitectura — Empecemos una nueva idea" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="IDO Arquitectura — Arquitectura e interiorismo en Caracas" />
     <meta
       property="og:description"
-      content="Ideas con denominación de origen. Arquitectura e interiorismo en Caracas."
+      content="Ideas con denominación de origen. Viviendas, oficinas, comercios y obras desde cero en Caracas, y planos a distancia."
+    />
+    <meta property="og:image" content="%SITE_URL%/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Logo de IDO Arquitectura sobre el showroom de las oficinas de Diasa en Caracas"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IDO Arquitectura — Arquitectura e interiorismo en Caracas" />
+    <meta
+      name="twitter:description"
+      content="Ideas con denominación de origen. Viviendas, oficinas, comercios y obras desde cero en Caracas, y planos a distancia."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.jpg" />
+
+    <!-- LCP: el logo del hero (Hero.tsx). -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="%BASE_URL%images/brand/logo-ido.webp"
+      fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,12 +59,141 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300;62..125,500;62..125,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["ProfessionalService", "HomeAndConstructionBusiness"],
+            "@id": "%SITE_URL%/#negocio",
+            "name": "IDO Arquitectura",
+            "alternateName": "IDO",
+            "slogan": "Ideas con denominación de origen",
+            "url": "%SITE_URL%/",
+            "logo": "%SITE_URL%/images/brand/logo-ido.webp",
+            "image": "%SITE_URL%/og-image.jpg",
+            "description": "Estudio de arquitectura e interiorismo en Caracas, Venezuela. Diseña y remodela viviendas, oficinas, comercios, restaurantes y clínicas; coordina obras desde cero con equipos de gran escala, y desarrolla planos y asesoría a distancia para clientes de otros países.",
+            "telephone": "+584129176403",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Caracas",
+              "addressCountry": "VE"
+            },
+            "areaServed": [
+              { "@type": "City", "name": "Caracas" },
+              { "@type": "Country", "name": "Venezuela" }
+            ],
+            "knowsLanguage": "es",
+            "employee": [
+              {
+                "@type": "Person",
+                "name": "Adriana Russián",
+                "jobTitle": "Arquitecta",
+                "alumniOf": "Facultad de Arquitectura y Urbanismo, Universidad Central de Venezuela",
+                "sameAs": "https://www.instagram.com/adrrussian/"
+              },
+              {
+                "@type": "Person",
+                "name": "José Mario Wong",
+                "jobTitle": "Arquitecto",
+                "alumniOf": "Facultad de Arquitectura y Urbanismo, Universidad Central de Venezuela",
+                "sameAs": "https://www.instagram.com/j.mariowong/"
+              },
+              {
+                "@type": "Person",
+                "name": "Alejandro Lucero",
+                "jobTitle": "Arquitecto",
+                "alumniOf": "Facultad de Arquitectura y Urbanismo, Universidad Central de Venezuela",
+                "sameAs": "https://www.instagram.com/arq.alr/"
+              }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Servicios de IDO Arquitectura",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Diseño arquitectónico",
+                    "description": "Proyecto de arquitectura para viviendas, oficinas, retail, restaurantes, clínicas, templos, industrias y espacio público, desde la medición en sitio y el modelado 3D hasta el diseño final con tiempos y presupuesto."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Interiorismo y remodelación",
+                    "description": "Remodelación de oficinas, comercios y viviendas: distribución, acabados, iluminación, mobiliario y señalética."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Construcción y obras a gran escala",
+                    "description": "Coordinación de obras desde cero con bombas de concreto, grúas y maquinaria pesada, y logística en sitio."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Planos a distancia",
+                    "description": "Anteproyecto, arquitectura y planos de ejecución para proyectos fuera de Caracas o de Venezuela, con entregas digitales y revisiones por videollamada."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Revisión y asesoría de planos",
+                    "description": "Revisión de planos de terceros, coordinación técnica, ampliaciones o un nivel nuevo sobre un proyecto existente, sin visitar el sitio."
+                  }
+                }
+              ]
+            },
+            "sameAs": ["https://www.instagram.com/ido.arquitectura/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "%SITE_URL%/#sitio",
+            "url": "%SITE_URL%/",
+            "name": "IDO Arquitectura",
+            "inLanguage": "es-VE",
+            "publisher": { "@id": "%SITE_URL%/#negocio" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Respaldo sin JavaScript: mismo contenido que la página (src/constants/data.ts). -->
     <noscript>
-      <h1>IDO Arquitectura — Ideas con denominación de origen</h1>
-      <p>Estudio de arquitectura e interiorismo en Caracas, Venezuela.</p>
+      <h1>IDO Arquitectura — Arquitectura e interiorismo en Caracas</h1>
+      <p>
+        Ideas con denominación de origen. Somos tres arquitectos formados en la Facultad de
+        Arquitectura y Urbanismo de la UCV: Adriana Russián, José Mario Wong y Alejandro Lucero.
+      </p>
+      <h2>Qué hacemos</h2>
+      <ul>
+        <li>Diseño arquitectónico e interiorismo: viviendas, restaurantes, industrias, oficinas, retail, espacio público, templos, supermercados, co-working, cafeterías, clínicas y paisajismo.</li>
+        <li>Construcción a gran escala: obras desde cero con bombas de concreto, grúas y logística en sitio.</li>
+        <li>Planos a distancia, revisión y asesoría para proyectos fuera de Caracas o del país.</li>
+      </ul>
+      <h2>Proyectos destacados</h2>
+      <ul>
+        <li>Comercializadora Vecxel: stand Expo Gráfica 2023 y sede comercial, Caracas.</li>
+        <li>Diasa: sede comercial La California Norte, Caracas (2024).</li>
+        <li>Representaciones ZUBR: oficina corporativa, Caracas.</li>
+      </ul>
+      <h2>Contacto</h2>
+      <p>
+        WhatsApp: <a href="https://wa.me/584129176403">+58 412 917 6403</a> · Instagram:
+        <a href="https://www.instagram.com/ido.arquitectura/">@ido.arquitectura</a> · Caracas, Venezuela.
+      </p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

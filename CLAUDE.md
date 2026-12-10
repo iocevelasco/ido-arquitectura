@@ -42,6 +42,8 @@ npx tsc --noEmit  # sólo tipos
 - `public/images/` — assets, siempre con `asset('images/...')` de `src/constants/base.ts`.
 - `tailwind.config.js` — tokens: `paper`, `paper-2`, `ink`, `dot`, `sun`, `alert` (errores); fuentes `display`, `sans`, `mono`;
   duraciones `fast/base/slow/scene`.
+- `index.html` + `seo/` (robots, sitemap, llms.txt) — SEO; `%SITE_URL%` lo resuelve `seoPlugin` en `vite.config.ts`.
+  **Copian datos de `data.ts`** (JSON-LD, `<noscript>`, llms.txt): si cambia el contenido, actualizarlos. Ver README → SEO.
 - `src/index.css` — clases de sistema: `.section`, `.section-container`, `.meta`, `.chamfer`, `.blueprint-grid`.
 
 ## Reglas

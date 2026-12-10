@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>%SITE_URL%/</loc>
+    <lastmod>%LASTMOD%</lastmod>
+    <image:image><image:loc>%SITE_URL%/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/brand/logo-ido.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/vecxel/obra-15.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/vecxel/obra-13.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/vecxel/obra-19.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/diasa/obra-01.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/diasa/obra-05.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/diasa/obra-06.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/zubr/obra-01.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/proyectos/zubr/obra-02.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/gran-escala/bomba-01.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/equipo/adriana-russian.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/equipo/jose-mario-wong.webp</image:loc></image:image>
+    <image:image><image:loc>%SITE_URL%/images/equipo/alejandro-lucero.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>%SITE_URL%/video/reel-ideas-poster.webp</video:thumbnail_loc>
+      <video:title>Del plano a la obra — IDO Arquitectura</video:title>
+      <video:description>Animación: el plano de una casa se levanta en volúmenes y se separa en capas hasta mostrar la obra terminada.</video:description>
+      <video:content_loc>%SITE_URL%/video/reel-ideas.mp4</video:content_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>%SITE_URL%/video/gran-escala-poster.webp</video:thumbnail_loc>
+      <video:title>Construimos a gran escala — IDO Arquitectura</video:title>
+      <video:description>Una bomba de concreto levanta la mezcla sobre una losa metálica mientras la cuadrilla guía la manguera, en una obra coordinada por IDO Arquitectura en Caracas.</video:description>
+      <video:content_loc>%SITE_URL%/video/gran-escala.mp4</video:content_loc>
+    </video:video>
+  </url>
+</urlset>
