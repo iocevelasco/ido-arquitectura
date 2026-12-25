@@ -99,17 +99,35 @@ export interface ProcessStep {
   title: string
   /** Capa de la axonometría explotada que le corresponde (S3). */
   layer: string
+  /** Ilustración isométrica de la capa (public/images/proceso, 800×800). */
+  image: { src: string; alt: string }
   points: { strong: string; light?: string }[]
   stages?: ProcessStage[]
 }
 
-export const PROCESS: { title: string; steps: ProcessStep[] } = {
+export const PROCESS: {
+  title: string
+  /** Celular: vista de un paso a pantalla dividida (texto arriba, imagen abajo). */
+  viewer: { open: string; next: string; finish: string; close: string; of: string }
+  steps: ProcessStep[]
+} = {
   title: 'Cómo trabajamos',
+  viewer: {
+    open: 'Ver paso',
+    next: 'Siguiente paso',
+    finish: 'Cuéntanos tu proyecto',
+    close: 'Cerrar',
+    of: 'de',
+  },
   steps: [
     {
       number: '01',
       title: 'Así empezamos',
       layer: 'Terreno',
+      image: {
+        src: 'images/proceso/01-terreno.webp',
+        alt: 'Terreno vacío con la huella de la casa marcada y el arquitecto revisando planos con el cliente',
+      },
       points: [
         { strong: 'Solicitud', light: 'definida' },
         { strong: 'Ideas', light: 'base' },
@@ -126,6 +144,10 @@ export const PROCESS: { title: string; steps: ProcessStep[] } = {
       number: '02',
       title: 'Manos a la obra',
       layer: 'Estructura',
+      image: {
+        src: 'images/proceso/02-estructura.webp',
+        alt: 'Estructura de la casa en obra mientras se mide en sitio, junto a una maqueta y muestras de materiales',
+      },
       points: [{ strong: 'Medición en sitio' }, { strong: 'Modelado 3D' }, { strong: 'Diseño' }],
       stages: [
         {
@@ -139,17 +161,26 @@ export const PROCESS: { title: string; steps: ProcessStep[] } = {
       number: '03',
       title: 'Primero lo primero: la primera entrega',
       layer: 'Interiores',
+      image: {
+        src: 'images/proceso/03-interiores.webp',
+        alt: 'Corte de la casa con los interiores terminados y la carpeta de entrega, el cronograma y el presupuesto',
+      },
       points: [{ strong: 'Diseño final' }, { strong: 'Tiempos' }, { strong: 'Presupuesto' }],
     },
     {
       number: '04',
       title: 'Luego, comienza lo bueno',
       layer: 'Terminado',
+      image: {
+        src: 'images/proceso/04-terminado.webp',
+        alt: 'Casa terminada con jardín y terraza, habitada por una familia',
+      },
       points: [
         { strong: 'Aquí inicia todo' },
         { strong: 'Pasan muchas cosas' },
         { strong: 'Aquí termina todo' },
       ],
+      stages: [{ title: 'Lo seguimos juntos en Luma', items: ['Avances', 'Pagos', 'Planos'] }],
     },
   ],
 }
@@ -163,6 +194,33 @@ export const REEL = {
   // Las tres etapas que muestra el video, en orden.
   stages: ['Plano', 'Volumen', 'Obra'],
   cta: 'Cuéntanos tu proyecto',
+  /**
+   * Luma: el sistema de gestión de obra que creó IDO. Se cuenta desde lo que gana el cliente
+   * (ver, saber, tener a mano), no como software: el precio y los roles quedan en su sitio.
+   */
+  luma: {
+    titleStrong: 'Confianza y control',
+    titleLight: 'en cada etapa de tu obra',
+    lead: 'Y mientras se construye, la sigues desde tu celular con',
+    name: 'Luma',
+    leadEnd: ', el sistema de gestión de obra que creamos en IDO.',
+    benefits: ['Ves el avance de tu obra', 'Sabes qué pagaste y qué falta', 'Planos y cambios en un solo lugar'],
+    link: { label: 'Conoce Luma', href: 'https://luma-app.site/home' },
+    /** Maqueta del panel del cliente: un ejemplo ilustrativo, no datos reales. */
+    mockup: {
+      label: 'Ejemplo ilustrativo del panel del cliente en Luma',
+      project: 'Casa en construcción',
+      progressLabel: 'Avance',
+      progress: 64,
+      milestoneLabel: 'Último hito',
+      milestone: 'Losa del segundo nivel vaciada',
+      milestoneWhen: 'Hace 2 días',
+      paymentsLabel: 'Cuotas pagadas',
+      paymentsPaid: 3,
+      paymentsTotal: 5,
+      docs: 'Planos y documentos',
+    },
+  },
   video: {
     src: 'video/reel-ideas.mp4',
     poster: 'video/reel-ideas-poster.webp',
@@ -518,12 +576,19 @@ export const REMOTE = {
       text: 'Cuando la obra lo exige, programamos visitas de supervisión y acompañamos el resto del proceso a distancia.',
     },
   ],
-  /** Documento de Sky Panamá, un proyecto hecho sólo en planos desde Caracas (una imagen por página). */
+  /**
+   * Documento de Sky Panamá, un proyecto hecho sólo en planos desde Caracas (una imagen por página).
+   * Sólo portada y plantas: las fotos eran referencias de internet y los renders no estaban a la altura.
+   */
   plans: {
     document: {
       title: 'Sky Panamá, proyectado a distancia',
       base: 'images/remoto/sky/pagina',
-      count: 24,
+      pages: [
+        { n: '01', alt: 'Portada del documento del proyecto Sky Panamá' },
+        { n: '04', alt: 'Planta baja del proyecto Sky Panamá' },
+        { n: '23', alt: 'Planta alta del proyecto Sky Panamá' },
+      ],
     },
   },
   closing:

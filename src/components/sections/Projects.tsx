@@ -24,7 +24,7 @@ function ProjectCase({ project, reverse }: { project: Project; reverse: boolean 
   const bodyId = `proyecto-${project.id}-texto`
 
   return (
-    <article className="grid gap-8 lg:grid-cols-12">
+    <article className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       {/* Ficha técnica en mono, como en la revista */}
       <dl
         className={cn(

@@ -36,8 +36,22 @@ export default {
       // Cinta continua (carrusel de borde a borde): la pista va duplicada, así -50 % cierra el ciclo sin salto.
       keyframes: {
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        // Contenido que aparece (paso del proceso que se abre, rótulo de capa): fade in con un leve ascenso.
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        // Ilustraciones del proceso: flotan con un vaivén suave.
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
       },
-      animation: { marquee: 'marquee 280s linear infinite' }, // la pista mide el doble: misma velocidad
+      animation: {
+        marquee: 'marquee 280s linear infinite', // la pista mide el doble: misma velocidad
+        'fade-up': 'fade-up 400ms cubic-bezier(.2,.7,.2,1) both', // duración `slow`, curva `out`
+        float: 'float 6s cubic-bezier(.65,0,.35,1) infinite', // curva `in-out`
+      },
     },
   },
   plugins: [],

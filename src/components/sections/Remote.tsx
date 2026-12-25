@@ -64,16 +64,18 @@ function DocumentMarquee() {
     return () => query.removeEventListener('change', onChange)
   }, [])
 
-  const pages = Array.from({ length: doc.count }, (_, i) => String(i + 1).padStart(2, '0'))
+  const pages = doc.pages
+  // La duración de `animate-marquee` está pensada para 24 páginas: se escala para mantener la velocidad.
+  const duration = `${Math.round((280 * pages.length) / 24)}s`
 
   // Cada página: 52rem de ancho en escritorio (468 px de alto); en celular, como máximo el 90 % de la pantalla.
   const track = (copy: boolean) => (
     <ul aria-hidden={copy || undefined} className="flex shrink-0 gap-4 pr-4">
-      {pages.map((n, i) => (
+      {pages.map(({ n, alt }) => (
         <li key={n} className="w-[min(36rem,90vw)] shrink-0 sm:w-[52rem]">
           <ResponsiveImage
             base={`${doc.base}-${n}`}
-            alt={copy ? '' : `Página ${i + 1} del documento del proyecto Sky Panamá`}
+            alt={copy ? '' : alt}
             width={1600}
             height={900}
             responsive
@@ -100,7 +102,7 @@ function DocumentMarquee() {
             !reduced &&
               'animate-marquee group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none'
           )}
-          style={paused ? { animationPlayState: 'paused' } : undefined}
+          style={{ animationDuration: duration, ...(paused ? { animationPlayState: 'paused' } : {}) }}
         >
           {track(false)}
           {!reduced && track(true)}
