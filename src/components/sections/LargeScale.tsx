@@ -6,7 +6,8 @@ import Dot from '../ui/Dot'
 import SectionHeading from '../ui/SectionHeading'
 
 /**
- * Obras a gran escala: video de 24 s (docs/guion-video-gran-escala.md).
+ * Obras a gran escala: video de 20 s hecho con fotos reales de la obra (docs/guion-video-obra-real.md).
+ * - 16:9 en escritorio y 4:5 en celular: el archivo se elige después de montar (el prerender sale con el de escritorio).
  * - No se descarga hasta acercarse a la pantalla (`preload="none"` + IntersectionObserver).
  * - Se reproduce sólo mientras se ve; con `prefers-reduced-motion` queda en pausa con el poster.
  * - Botón de pausa (WCAG 2.2.2: animación de más de 5 s).
@@ -16,11 +17,20 @@ export default function LargeScale() {
   const [visible, setVisible] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [mobile, setMobile] = useState(false)
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
     setReducedMotion(query.matches)
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 767px)')
+    setMobile(query.matches)
+    const onChange = (e: MediaQueryListEvent) => setMobile(e.matches)
     query.addEventListener('change', onChange)
     return () => query.removeEventListener('change', onChange)
   }, [])
@@ -35,6 +45,9 @@ export default function LargeScale() {
     return () => observer.disconnect()
   }, [])
 
+  const { video } = LARGE_SCALE
+  const file = mobile ? video.mobile : video
+
   // Con movimiento reducido no arranca solo, pero el botón permite verlo.
   const paused = reducedMotion ? !userPaused : userPaused
   const playing = visible && !paused
@@ -44,9 +57,9 @@ export default function LargeScale() {
     if (!el) return
     if (playing) el.play().catch(() => {})
     else el.pause()
-  }, [playing])
+    // Al cambiar de archivo (escritorio ↔ celular) el video se recarga: hay que volver a darle play.
+  }, [playing, file.src])
 
-  const { video } = LARGE_SCALE
 
   return (
     <section id="gran-escala" aria-label={LARGE_SCALE.label} className="section bg-paper-2">
@@ -67,16 +80,16 @@ export default function LargeScale() {
         <div className="relative mt-12">
           <video
             ref={videoRef}
-            src={asset(video.src)}
-            poster={asset(video.poster)}
-            width={1280}
-            height={720}
+            src={asset(file.src)}
+            poster={asset(file.poster)}
+            width={mobile ? 720 : 1280}
+            height={mobile ? 900 : 720}
             muted
             loop
             playsInline
             preload="none"
             aria-label={video.label}
-            className="chamfer aspect-video w-full bg-paper-2 object-cover"
+            className="chamfer aspect-[4/5] w-full bg-paper-2 object-cover md:aspect-video"
           />
           <div className="mt-3 flex items-center gap-2">
             <button

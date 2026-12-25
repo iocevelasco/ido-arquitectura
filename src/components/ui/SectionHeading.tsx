@@ -12,6 +12,8 @@ interface SectionHeadingProps {
   /** h3: titular de un bloque dentro de una sección (más chico). */
   as?: 'h1' | 'h2' | 'h3'
   tone?: 'ink' | 'paper'
+  /** id del titular, para `aria-labelledby` de la sección. */
+  id?: string
   className?: string
 }
 
@@ -23,6 +25,7 @@ export default function SectionHeading({
   subtitle,
   as: Tag = 'h2',
   tone = 'ink',
+  id,
   className,
 }: SectionHeadingProps) {
   const big = Tag === 'h1'
@@ -31,6 +34,7 @@ export default function SectionHeading({
   return (
     <div className={cn('max-w-3xl', className)}>
       <Tag
+        id={id}
         className={cn(
           'flex gap-4 font-display uppercase leading-[0.95] tracking-tight [font-stretch:85%]',
           big
