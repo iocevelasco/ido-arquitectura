@@ -33,9 +33,7 @@ export default {
         'in-out': 'cubic-bezier(.65,0,.35,1)',
       },
       transitionDuration: { fast: '150ms', base: '250ms', slow: '400ms', scene: '850ms' },
-      // Cinta continua (carrusel de borde a borde): la pista va duplicada, así -50 % cierra el ciclo sin salto.
       keyframes: {
-        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
         // Contenido que aparece (paso del proceso que se abre, rótulo de capa): fade in con un leve ascenso.
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(8px)' },
@@ -48,7 +46,6 @@ export default {
         },
       },
       animation: {
-        marquee: 'marquee 280s linear infinite', // la pista mide el doble: misma velocidad
         'fade-up': 'fade-up 400ms cubic-bezier(.2,.7,.2,1) both', // duración `slow`, curva `out`
         float: 'float 6s cubic-bezier(.65,0,.35,1) infinite', // curva `in-out`
       },

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Optimiza las fotos de public/images para la web.
-# - Cada foto grande (proyectos, remoto, gran escala) tiene una versión de 800 px (`-800.webp`) para móvil.
+# - Cada foto grande (proyectos, gran escala) tiene una versión de 800 px (`-800.webp`) para móvil.
 # - Las bases no se recomprimen aquí: cada pasada con pérdida degrada la imagen.
 # Idempotente: sólo crea lo que falta. Requiere cwebp y sips (macOS).
 set -euo pipefail
 shopt -s nullglob
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RESPONSIVE_DIRS=("$ROOT/public/images/proyectos" "$ROOT/public/images/remoto" "$ROOT/public/images/gran-escala")
+RESPONSIVE_DIRS=("$ROOT/public/images/proyectos" "$ROOT/public/images/gran-escala")
 
 long_side_is_width() {
   local w h

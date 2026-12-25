@@ -576,21 +576,6 @@ export const REMOTE = {
       text: 'Cuando la obra lo exige, programamos visitas de supervisión y acompañamos el resto del proceso a distancia.',
     },
   ],
-  /**
-   * Documento de Sky Panamá, un proyecto hecho sólo en planos desde Caracas (una imagen por página).
-   * Sólo portada y plantas: las fotos eran referencias de internet y los renders no estaban a la altura.
-   */
-  plans: {
-    document: {
-      title: 'Sky Panamá, proyectado a distancia',
-      base: 'images/remoto/sky/pagina',
-      pages: [
-        { n: '01', alt: 'Portada del documento del proyecto Sky Panamá' },
-        { n: '04', alt: 'Planta baja del proyecto Sky Panamá' },
-        { n: '23', alt: 'Planta alta del proyecto Sky Panamá' },
-      ],
-    },
-  },
   closing:
     'Si tu proyecto está en otra ciudad o en otro país, escríbenos: lo resolvemos con la misma metodología.',
 }
