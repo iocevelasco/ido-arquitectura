@@ -25,7 +25,6 @@ Tipologías en las que ha trabajado: viviendas, restaurantes, industrias, oficin
 - Comercializadora Vecxel (Caracas, octubre–diciembre 2023): remodelación de oficinas y stand para la Expo Gráfica 2023 construido con materiales de la misma obra.
 - Diasa (sede La California Norte, Caracas, agosto–diciembre 2024): interiorismo de coworking, oficinas, terrazas, showroom y salas de reuniones con el acrílico como protagonista.
 - Representaciones ZUBR (Caracas): oficina corporativa de ingeniería.
-- Sky Panamá: proyecto desarrollado sólo en planos desde Caracas.
 
 Publicado en la revista Entre Rayas, vol. 147, pp. 82–83 (2025).
 
@@ -44,10 +43,13 @@ Sí. Trabajan viviendas, desde la remodelación de una cocina hasta la construcc
 Sí. Coordinan obras desde cero con bombas de concreto, grúas y maquinaria pesada, y manejan la logística en sitio.
 
 ### ¿Trabajan con clientes fuera de Venezuela?
-Sí. Desarrollan planos y dan asesoría a distancia, con entregas digitales y revisiones por videollamada, y programan visitas puntuales cuando la obra lo exige. Un ejemplo es Sky Panamá.
+Sí. Desarrollan planos y dan asesoría a distancia, con entregas digitales y revisiones por videollamada, y programan visitas puntuales cuando la obra lo exige.
 
 ### ¿Cómo es su proceso de trabajo?
-1. Definen la solicitud, las ideas base y el alcance, con plan de trabajo, recursos y cronograma. 2. Miden en sitio, modelan en 3D y prueban ideas. 3. Entregan el diseño final con tiempos y presupuesto. 4. Acompañan la obra hasta terminarla.
+1. Definen la solicitud, las ideas base y el alcance, con plan de trabajo, recursos y cronograma. 2. Miden en sitio, modelan en 3D y prueban ideas. 3. Entregan el diseño final con tiempos y presupuesto. 4. Acompañan la obra hasta terminarla, con seguimiento de avances, pagos y planos en Luma.
+
+### ¿Cómo sigo el avance de mi obra?
+Con Luma (https://luma-app.site/home), el sistema de gestión de obra que creó IDO Arquitectura: el cliente ve el avance, los pagos hechos y pendientes, y los planos y documentos desde su celular.
 
 ### ¿Cómo contacto a IDO Arquitectura?
 Por WhatsApp al +58 412 917 6403 o por Instagram en @ido.arquitectura. El formulario de la web arma el mensaje y lo abre en WhatsApp.

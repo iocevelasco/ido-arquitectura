@@ -9,3 +9,6 @@ dist-ssr
 
 # Secretos locales (tokens, claves de API). Plantilla: .env.example
 .env
+
+# originales y previews de media-gen
+media-output/

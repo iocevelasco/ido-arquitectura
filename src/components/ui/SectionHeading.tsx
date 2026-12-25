@@ -9,7 +9,8 @@ interface SectionHeadingProps {
   /** Si el bold va después del light (p. ej. "Bienven-" + "IDO"). */
   lightFirst?: boolean
   subtitle?: string
-  as?: 'h1' | 'h2'
+  /** h3: titular de un bloque dentro de una sección (más chico). */
+  as?: 'h1' | 'h2' | 'h3'
   tone?: 'ink' | 'paper'
   className?: string
 }
@@ -32,7 +33,11 @@ export default function SectionHeading({
       <Tag
         className={cn(
           'flex gap-4 font-display uppercase leading-[0.95] tracking-tight [font-stretch:85%]',
-          big ? 'text-5xl sm:text-7xl lg:text-8xl' : 'text-3xl sm:text-4xl lg:text-5xl',
+          big
+            ? 'text-5xl sm:text-7xl lg:text-8xl'
+            : Tag === 'h3'
+              ? 'text-2xl sm:text-3xl'
+              : 'text-3xl sm:text-4xl lg:text-5xl',
           tone === 'paper' ? 'text-paper' : 'text-ink'
         )}
       >
