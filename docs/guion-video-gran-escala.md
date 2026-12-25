@@ -1,5 +1,7 @@
 # Guion: video "Construimos a gran escala"
 
+> **Reemplazado** por [`guion-video-obra-real.md`](guion-video-obra-real.md): el nuevo video se arma sólo con fotos reales de la obra.
+
 > Estado: **guion, sin generar**. El video no se genera hasta que el cliente apruebe este guion y el costo.
 > Destino: sección `#gran-escala` (entre Proyectos y Reseñas), `src/components/sections/LargeScale.tsx`.
 > Referencia: bomba de concreto con brazo articulado rojo sobre una losa metálica (fotos `public/images/gran-escala/bomba-0*.webp`).

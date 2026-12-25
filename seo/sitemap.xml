@@ -28,7 +28,7 @@
     <video:video>
       <video:thumbnail_loc>%SITE_URL%/video/gran-escala-poster.webp</video:thumbnail_loc>
       <video:title>Construimos a gran escala — IDO Arquitectura</video:title>
-      <video:description>Una bomba de concreto levanta la mezcla sobre una losa metálica mientras la cuadrilla guía la manguera, en una obra coordinada por IDO Arquitectura en Caracas.</video:description>
+      <video:description>Fotos reales de una obra de IDO Arquitectura en Caracas: la bomba de concreto llega, la cuadrilla vacía y alisa la losa, levanta los muros y la losa terminada se ve con el Ávila al fondo.</video:description>
       <video:content_loc>%SITE_URL%/video/gran-escala.mp4</video:content_loc>
     </video:video>
   </url>

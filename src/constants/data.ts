@@ -588,10 +588,12 @@ export const LARGE_SCALE = {
   label: 'Obras a gran escala',
   highlights: ['Obra desde cero', 'Equipos de gran escala', 'Logística en sitio'],
   video: {
+    /** 16:9 para escritorio y 4:5 para celular (docs/guion-video-obra-real.md). */
     src: 'video/gran-escala.mp4',
     poster: 'video/gran-escala-poster.webp',
+    mobile: { src: 'video/gran-escala-movil.mp4', poster: 'video/gran-escala-movil-poster.webp' },
     label:
-      'Video: una bomba de concreto levanta la mezcla sobre una losa metálica mientras la cuadrilla guía la manguera',
+      'Video: la bomba de concreto llega a la obra, la cuadrilla vacía y alisa la losa, levanta los muros, y la losa terminada se ve con Caracas y el Ávila al fondo',
   },
   images: [
     {
@@ -676,9 +678,49 @@ export const REVIEWS = {
 
 // ── Prensa ──────────────────────────────────────────────────────────────────
 export const PRESS = {
+  titleStrong: 'Nuestras publicaciones',
+  titleLight: 'en prensa',
+  intro:
+    'La revista Entre Rayas incluyó dos obras de IDO en su edición «Panorámica de la Arquitectura Venezolana II».',
   label: 'Publicados en',
   magazine: 'Entre Rayas',
-  issue: 'Vol. 147 · pp. 82–83 · 2025',
+  issue: 'Vol. 147 · Septiembre 2025 · pp. 82–83',
+  cover: {
+    src: 'images/prensa/portada',
+    alt: 'Portada de la revista Entre Rayas número 147, septiembre de 2025: fachada de una casa contemporánea con el título «Panorámica de la Arquitectura Venezolana II»',
+  },
+  stamp: 'Publicado',
+  open: 'Ver la página completa',
+  articles: [
+    {
+      id: 'vecxel',
+      page: 'p. 82',
+      titleStrong: 'Duplicar la obra',
+      titleLight: 'sin duplicar recursos',
+      client: 'Vecxel · Stand Expo Gráfica 2023 y sede comercial',
+      summary:
+        'Remodelamos las oficinas de Vecxel y, con los materiales de esa misma obra, armamos su stand para la Expo Gráfica 2023.',
+      image: {
+        src: 'images/prensa/vecxel-p82',
+        alt: 'Página 82 de Entre Rayas 147: artículo «Duplicar la obra sin duplicar recursos» sobre el stand y la sede de Vecxel, con fotos del stand de acrílicos de colores',
+      },
+    },
+    {
+      id: 'diasa',
+      page: 'p. 83',
+      titleStrong: 'Oficinas que respiran',
+      titleLight: 'identidad de marca',
+      client: 'Diasa · Sede comercial La California Norte',
+      summary:
+        'El interiorismo de las oficinas de Diasa en Caracas: coworking, showroom y terrazas «Oasis», con el acrílico como protagonista.',
+      image: {
+        src: 'images/prensa/diasa-p83',
+        alt: 'Página 83 de Entre Rayas 147: artículo «Oficinas que respiran identidad de marca» sobre las oficinas de Diasa, con fotos de salas en azul y amarillo',
+      },
+    },
+  ],
+  citation:
+    'IDO ARQUITECTURA. (2025). Duplicar la obra sin duplicar recursos. Entre Rayas, Volumen 147, p. 82 // Oficinas que respiran identidad de marca. Entre Rayas, Volumen 147, p. 83.',
 }
 
 // ── Contacto (lámina 11) ────────────────────────────────────────────────────

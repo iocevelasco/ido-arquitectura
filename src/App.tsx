@@ -9,6 +9,7 @@ import Projects from './components/sections/Projects'
 import Remote from './components/sections/Remote'
 import LargeScale from './components/sections/LargeScale'
 import Reviews from './components/sections/Reviews'
+import Press from './components/sections/Press'
 import Contact from './components/sections/Contact'
 
 // Orden de la página = docs/estructura-visual.md §5. Los `id` de cada sección son los anclas de NAV.
@@ -32,6 +33,7 @@ export default function App() {
         <Remote />
         <LargeScale />
         <Reviews />
+        <Press />
         <Contact />
       </main>
       <Footer />
