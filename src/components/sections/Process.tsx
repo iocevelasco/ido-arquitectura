@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronRight, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronRight, X } from 'lucide-react'
 import { PROCESS, type ProcessStep } from '../../constants/data'
 import { asset } from '../../constants/base'
 import SectionHeading from '../ui/SectionHeading'
@@ -319,14 +319,14 @@ function StepViewer({
           </div>
         </div>
         {last ? (
-          <a
-            href="#contacto"
+          <button
+            type="button"
             onClick={onClose}
             className="flex h-12 w-full items-center justify-center gap-2 bg-dot font-display font-bold uppercase tracking-wide text-ink"
           >
             {PROCESS.viewer.finish}
-            <ArrowRight aria-hidden="true" className="h-5 w-5" />
-          </a>
+            <ArrowDown aria-hidden="true" className="h-5 w-5" />
+          </button>
         ) : (
           <button
             type="button"
