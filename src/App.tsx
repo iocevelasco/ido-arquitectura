@@ -17,7 +17,7 @@ export default function App() {
   return (
     <>
       <a
-        href="#nosotros"
+        href="#proceso"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
         Saltar al contenido
@@ -25,8 +25,8 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Team />
         <Process />
+        <Team />
         <Reel />
         <Typologies />
         <Projects />

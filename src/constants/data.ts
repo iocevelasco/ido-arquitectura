@@ -24,8 +24,8 @@ export function whatsappUrl(message = 'Hola IDO, quiero contarles una idea.'): s
 // ── Navegación ──────────────────────────────────────────────────────────────
 // Los `id` son los anclas de cada sección (orden = orden en App.tsx).
 export const NAV = [
-  { id: 'nosotros', label: 'Nosotros' },
   { id: 'proceso', label: 'Proceso' },
+  { id: 'nosotros', label: 'Nosotros' },
   { id: 'servicios', label: 'Servicios' },
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'contacto', label: 'Contacto' },
@@ -57,7 +57,7 @@ export const TEAM = {
   title: { pre: '¡Hola! Bienven-', brand: 'IDO' },
   subtitle: 'Nosotros somos:',
   intro:
-    'Somos tres arquitectos formados —y docentes— en la Facultad de Arquitectura y Urbanismo de la UCV.',
+    'Somos dos arquitectos formados —y docentes— en la Facultad de Arquitectura y Urbanismo de la UCV.',
   /** En celular este miembro va primero (en escritorio se respeta el orden de `members`). */
   mobileFirst: 'jose-mario-wong',
   members: [
@@ -76,14 +76,6 @@ export const TEAM = {
       role: 'Asistente en el taller de diseño arquitectónico de la UD 00 en la FAU UCV.',
       instagram: 'j.mariowong',
       photo: 'images/equipo/jose-mario-wong.webp',
-    },
-    {
-      id: 'alejandro-lucero',
-      name: 'Alejandro Lucero',
-      degree: 'Arquitecto UCV 2021',
-      role: 'Asistente en el taller de diseño arquitectónico de la UD 00 en la FAU UCV.',
-      instagram: 'arq.alr',
-      photo: 'images/equipo/alejandro-lucero.webp',
     },
   ] satisfies TeamMember[],
 }
@@ -115,7 +107,7 @@ export const PROCESS: {
   viewer: {
     open: 'Ver paso',
     next: 'Siguiente paso',
-    finish: 'Cuéntanos tu proyecto',
+    finish: 'Seguir viendo',
     close: 'Cerrar',
     of: 'de',
   },
@@ -279,7 +271,7 @@ export interface ProjectImage {
   height: number
 }
 
-const ARCHITECTS = 'Adriana Russián · Alejandro Lucero · José Mario Wong'
+const ARCHITECTS = 'Adriana Russián · José Mario Wong'
 
 export const PROJECTS = {
   title: 'Proyectos destacados',
